@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+</head>
+<body>
+  <%- include('./partials/nav') %>
+  
+  <h1>Full Menu</h1>
+  
+  <!-- Level Up: Organized by category -->
+  <section>
+    <h2>Mains</h2>
+    <% menu.filter(item => item.category === 'mains').forEach(item => { %>
+      <div style="border: 1px solid #ddd; padding: 15px; margin: 10px 0;">
+        <h3><%= item.name %></h3>
+        <p><strong>Price:</strong> $<%= item.price.toFixed(2) %></p>
+        <p><strong>Rating:</strong> <%= item.rating %> ⭐</p>
+        <p><%= item.details %></p>
+      </div>
+    <% }); %>
+  </section>
+  
+  <section>
+    <h2>Desserts</h2>
+    <% menu.filter(item => item.category === 'desserts').forEach(item => { %>
+      <div style="border: 1px solid #ddd; padding: 15px; margin: 10px 0;">
+        <h3><%= item.name %></h3>
+        <p><strong>Price:</strong> $<%= item.price.toFixed(2) %></p>
+        <p><strong>Rating:</strong> <%= item.rating %> ⭐</p>
+        <p><%= item.details %></p>
+      </div>
+    <% }); %>
+  </section>
+  
+  <section>
+    <h2>Sides</h2>
+    <% menu.filter(item => item.category === 'sides').forEach(item => { %>
+      <div style="border: 1px solid #ddd; padding: 15px; margin: 10px 0;">
+        <h3><%= item.name %></h3>
+        <p><strong>Price:</strong> $<%= item.price.toFixed(2) %></p>
+        <p><strong>Rating:</strong> <%= item.rating %> ⭐</p>
+        <p><%= item.details %></p>
+      </div>
+    <% }); %>
+  </section>
+</body>
+</html>
